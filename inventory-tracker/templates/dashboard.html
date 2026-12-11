@@ -1,0 +1,304 @@
+{% extends "base.html" %}
+
+{% block title %}
+Dashboard | IT Asset Tracker
+{% endblock %}
+
+{% block content %}
+
+<div class="row mb-4">
+
+    <div class="col">
+        <h1 class="fw-bold">
+            Asset Inventory Dashboard
+        </h1>
+
+        <p class="text-muted">
+            Track and manage organizational IT assets.
+        </p>
+    </div>
+
+</div>
+
+
+<!-- Statistics Cards -->
+
+<div class="row g-4 mb-4">
+
+    <div class="col-md-3">
+
+        <div class="card shadow-sm border-0 stats-card">
+
+            <div class="card-body">
+
+                <h6 class="text-muted">
+                    Total Assets
+                </h6>
+
+                <h2 class="fw-bold">
+                    {{ total_assets }}
+                </h2>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-3">
+
+        <div class="card shadow-sm border-0 bg-success text-white">
+
+            <div class="card-body">
+
+                <h6>
+                    Available
+                </h6>
+
+                <h2>
+                    {{ available_count }}
+                </h2>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-3">
+
+        <div class="card shadow-sm border-0 bg-warning">
+
+            <div class="card-body">
+
+                <h6>
+                    Assigned
+                </h6>
+
+                <h2>
+                    {{ assigned_count }}
+                </h2>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-3">
+
+        <div class="card shadow-sm border-0 bg-secondary text-white">
+
+            <div class="card-body">
+
+                <h6>
+                    Retired
+                </h6>
+
+                <h2>
+                    {{ retired_count }}
+                </h2>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- Search + Actions -->
+
+<div class="card shadow-sm border-0 mb-4">
+
+    <div class="card-body">
+
+        <div class="row g-3">
+
+            <div class="col-md-8">
+
+                <form method="GET">
+
+                    <input
+                        type="text"
+                        name="search"
+                        class="form-control"
+                        placeholder="Search by asset name..."
+                        value="{{ search }}">
+
+                </form>
+
+            </div>
+
+            <div class="col-md-4 text-md-end">
+
+                <a
+                    href="{{ url_for('add_asset') }}"
+                    class="btn btn-primary">
+
+                    Add Asset
+
+                </a>
+
+                <a
+                    href="{{ url_for('export_csv') }}"
+                    class="btn btn-success">
+
+                    Export CSV
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- Asset Table -->
+
+<div class="card shadow-sm border-0">
+
+    <div class="card-header bg-white">
+
+        <h5 class="mb-0">
+            Asset Inventory
+        </h5>
+
+    </div>
+
+    <div class="card-body">
+
+        <div class="table-responsive">
+
+            <table
+                class="table table-hover align-middle">
+
+                <thead class="table-light">
+
+                    <tr>
+
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Category</th>
+                        <th>Assigned User</th>
+                        <th>Location</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    {% for asset in assets %}
+
+                    <tr>
+
+                        <td>
+                            {{ asset.asset_id }}
+                        </td>
+
+                        <td>
+                            {{ asset.asset_name }}
+                        </td>
+
+                        <td>
+                            {{ asset.category }}
+                        </td>
+
+                        <td>
+
+                            {% if asset.assigned_user %}
+                                {{ asset.assigned_user }}
+                            {% else %}
+                                <span class="text-muted">
+                                    Unassigned
+                                </span>
+                            {% endif %}
+
+                        </td>
+
+                        <td>
+                            {{ asset.location }}
+                        </td>
+
+                        <td>
+
+                            {% if asset.status == "Available" %}
+
+                                <span class="badge bg-success">
+                                    Available
+                                </span>
+
+                            {% elif asset.status == "Assigned" %}
+
+                                <span class="badge bg-warning text-dark">
+                                    Assigned
+                                </span>
+
+                            {% else %}
+
+                                <span class="badge bg-secondary">
+                                    Retired
+                                </span>
+
+                            {% endif %}
+
+                        </td>
+
+                        <td>
+
+                            <a
+                                href="{{ url_for('edit_asset',
+                                asset_id=asset.asset_id) }}"
+                                class="btn btn-sm btn-outline-primary">
+
+                                Edit
+
+                            </a>
+
+                            <a
+                                href="{{ url_for('delete_asset',
+                                asset_id=asset.asset_id) }}"
+                                class="btn btn-sm btn-outline-danger"
+                                onclick="return confirm(
+                                'Delete this asset?');">
+
+                                Delete
+
+                            </a>
+
+                        </td>
+
+                    </tr>
+
+                    {% else %}
+
+                    <tr>
+
+                        <td colspan="7" class="text-center">
+
+                            No assets found.
+
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

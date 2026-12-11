@@ -1,0 +1,236 @@
+{% extends "base.html" %}
+
+{% block title %}
+Edit Asset | IT Asset Tracker
+{% endblock %}
+
+{% block content %}
+
+<div class="row justify-content-center">
+
+    <div class="col-lg-8">
+
+        <div class="card shadow-sm border-0">
+
+            <div class="card-header bg-warning">
+
+                <h3 class="mb-0">
+                    Edit Asset #{{ asset.asset_id }}
+                </h3>
+
+            </div>
+
+            <div class="card-body">
+
+                <form method="POST">
+
+                    <div class="row">
+
+                        <!-- Asset Name -->
+                        <div class="col-md-6 mb-3">
+
+                            <label class="form-label">
+                                Asset Name
+                            </label>
+
+                            <input
+                                type="text"
+                                class="form-control"
+                                name="asset_name"
+                                value="{{ asset.asset_name }}"
+                                required>
+
+                        </div>
+
+                        <!-- Category -->
+                        <div class="col-md-6 mb-3">
+
+                            <label class="form-label">
+                                Category
+                            </label>
+
+                            <select
+                                class="form-select"
+                                name="category"
+                                required>
+
+                                <option
+                                    value="Laptop"
+                                    {% if asset.category == "Laptop" %}selected{% endif %}>
+                                    Laptop
+                                </option>
+
+                                <option
+                                    value="Desktop"
+                                    {% if asset.category == "Desktop" %}selected{% endif %}>
+                                    Desktop
+                                </option>
+
+                                <option
+                                    value="Server"
+                                    {% if asset.category == "Server" %}selected{% endif %}>
+                                    Server
+                                </option>
+
+                                <option
+                                    value="Printer"
+                                    {% if asset.category == "Printer" %}selected{% endif %}>
+                                    Printer
+                                </option>
+
+                                <option
+                                    value="Network Device"
+                                    {% if asset.category == "Network Device" %}selected{% endif %}>
+                                    Network Device
+                                </option>
+
+                                <option
+                                    value="Monitor"
+                                    {% if asset.category == "Monitor" %}selected{% endif %}>
+                                    Monitor
+                                </option>
+
+                                <option
+                                    value="Mobile Device"
+                                    {% if asset.category == "Mobile Device" %}selected{% endif %}>
+                                    Mobile Device
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                    </div>
+
+                    <div class="row">
+
+                        <!-- Serial Number -->
+                        <div class="col-md-6 mb-3">
+
+                            <label class="form-label">
+                                Serial Number
+                            </label>
+
+                            <input
+                                type="text"
+                                class="form-control"
+                                name="serial_number"
+                                value="{{ asset.serial_number or '' }}">
+
+                        </div>
+
+                        <!-- Location -->
+                        <div class="col-md-6 mb-3">
+
+                            <label class="form-label">
+                                Location
+                            </label>
+
+                            <input
+                                type="text"
+                                class="form-control"
+                                name="location"
+                                value="{{ asset.location or '' }}">
+
+                        </div>
+
+                    </div>
+
+                    <div class="row">
+
+                        <!-- Assigned User -->
+                        <div class="col-md-6 mb-3">
+
+                            <label class="form-label">
+                                Assigned User
+                            </label>
+
+                            <input
+                                type="text"
+                                class="form-control"
+                                name="assigned_user"
+                                value="{{ asset.assigned_user or '' }}"
+                                placeholder="Employee Name">
+
+                        </div>
+
+                        <!-- Status -->
+                        <div class="col-md-6 mb-3">
+
+                            <label class="form-label">
+                                Status
+                            </label>
+
+                            <select
+                                class="form-select"
+                                name="status">
+
+                                <option
+                                    value="Available"
+                                    {% if asset.status == "Available" %}selected{% endif %}>
+                                    Available
+                                </option>
+
+                                <option
+                                    value="Assigned"
+                                    {% if asset.status == "Assigned" %}selected{% endif %}>
+                                    Assigned
+                                </option>
+
+                                <option
+                                    value="Retired"
+                                    {% if asset.status == "Retired" %}selected{% endif %}>
+                                    Retired
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                    </div>
+
+                    <div class="alert alert-info mt-3">
+
+                        <strong>Asset ID:</strong>
+                        {{ asset.asset_id }}
+
+                        <br>
+
+                        <strong>Created:</strong>
+                        {{ asset.created_at.strftime('%Y-%m-%d') }}
+
+                    </div>
+
+                    <hr>
+
+                    <div class="d-flex justify-content-between">
+
+                        <a
+                            href="{{ url_for('dashboard') }}"
+                            class="btn btn-secondary">
+
+                            Cancel
+
+                        </a>
+
+                        <button
+                            type="submit"
+                            class="btn btn-warning">
+
+                            Update Asset
+
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

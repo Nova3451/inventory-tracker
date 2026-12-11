@@ -1,0 +1,229 @@
+/* -------------------------------------
+   Global Styles
+------------------------------------- */
+
+body {
+    background-color: #f4f7fa;
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    color: #333;
+}
+
+.container {
+    max-width: 1400px;
+}
+
+/* -------------------------------------
+   Navigation
+------------------------------------- */
+
+.navbar {
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.navbar-brand {
+    font-size: 1.25rem;
+    font-weight: 700;
+}
+
+/* -------------------------------------
+   Dashboard Header
+------------------------------------- */
+
+h1 {
+    color: #1f2937;
+    font-weight: 700;
+}
+
+.text-muted {
+    color: #6b7280 !important;
+}
+
+/* -------------------------------------
+   Cards
+------------------------------------- */
+
+.card {
+    border: none;
+    border-radius: 12px;
+    overflow: hidden;
+    transition: transform 0.2s ease;
+}
+
+.card:hover {
+    transform: translateY(-2px);
+}
+
+.card-header {
+    font-weight: 600;
+}
+
+/* -------------------------------------
+   Statistics Cards
+------------------------------------- */
+
+.stats-card {
+    background: white;
+}
+
+.stats-card h2 {
+    color: #0d6efd;
+    font-weight: 700;
+}
+
+.bg-success,
+.bg-warning,
+.bg-secondary {
+    border-radius: 12px;
+}
+
+/* -------------------------------------
+   Asset Table
+------------------------------------- */
+
+.table {
+    margin-bottom: 0;
+}
+
+.table thead th {
+    font-weight: 600;
+    border-bottom: 2px solid #dee2e6;
+    white-space: nowrap;
+}
+
+.table tbody tr:hover {
+    background-color: #f8f9fa;
+}
+
+.table td {
+    vertical-align: middle;
+}
+
+/* -------------------------------------
+   Status Badges
+------------------------------------- */
+
+.badge {
+    padding: 8px 12px;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+/* -------------------------------------
+   Forms
+------------------------------------- */
+
+.form-control,
+.form-select {
+    border-radius: 8px;
+    padding: 10px;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: #0d6efd;
+    box-shadow: 0 0 8px rgba(13, 110, 253, 0.25);
+}
+
+.form-label {
+    font-weight: 600;
+}
+
+/* -------------------------------------
+   Buttons
+------------------------------------- */
+
+.btn {
+    border-radius: 8px;
+    font-weight: 500;
+}
+
+.btn-primary {
+    background-color: #0d6efd;
+}
+
+.btn-primary:hover {
+    background-color: #0b5ed7;
+}
+
+.btn-success:hover {
+    background-color: #157347;
+}
+
+.btn-warning:hover {
+    background-color: #e0a800;
+}
+
+.btn-danger:hover {
+    background-color: #bb2d3b;
+}
+
+/* -------------------------------------
+   Alerts
+------------------------------------- */
+
+.alert {
+    border-radius: 10px;
+    border: none;
+}
+
+/* -------------------------------------
+   Search Section
+------------------------------------- */
+
+input[type="text"] {
+    min-height: 45px;
+}
+
+/* -------------------------------------
+   Responsive Tables
+------------------------------------- */
+
+.table-responsive {
+    overflow-x: auto;
+}
+
+/* -------------------------------------
+   Mobile Optimization
+------------------------------------- */
+
+@media (max-width: 768px) {
+
+    h1 {
+        font-size: 1.8rem;
+    }
+
+    .card-body {
+        padding: 1rem;
+    }
+
+    .btn {
+        width: 100%;
+        margin-bottom: 8px;
+    }
+
+    .table {
+        font-size: 0.9rem;
+    }
+}
+
+/* -------------------------------------
+   Dashboard Animations
+------------------------------------- */
+
+.card,
+.btn,
+.alert,
+.table {
+    transition: all 0.25s ease;
+}
+
+/* -------------------------------------
+   Footer Ready Styling
+------------------------------------- */
+
+.footer {
+    margin-top: 40px;
+    text-align: center;
+    color: #6c757d;
+    font-size: 0.9rem;
+}
